@@ -1,75 +1,107 @@
 # Responsibility OS × UK AI Assurance
 
-[![Lean verification](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml)
+[![Verify](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml/badge.svg)](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml)
 
 **From safety-case evidence to governed use: goal-relative evidence sufficiency, reuse and continuing review duties.**
 
-Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 · 22 December 2026
+Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 formal baseline · researcher guide, 22 December 2026
 
-This project connects selected questions in UK AI assurance, especially the UK AI Security Institute's December 2026 technical best practice discussion drafts, to previously published Responsibility OS and Gray-Zone mathematics.
+**Research question:** Given a favourable safety-case evaluation, what information is sufficient for the particular use under consideration, what must remain available when the context changes, and what duty survives a loss and recovery of logical permission?
 
-It is not an official UK Government or UK AISI specification, complete safety case, conformity assessment, certification, or operational safety claim. No endorsement or affiliation is implied.
+**Result:** A checked, conditional connection between exact information sufficiency, four-valued evidence judgement, context-indexed retention equivalence, scoped admission and episode-specific review duties. Seven general Lean statements and seven synthetic witnesses use existing public mathematical foundations. This is not an official UK Government or UK AISI specification, complete safety case, conformity assessment, certification, or operational safety claim. No endorsement or affiliation is implied.
 
-## 1. Why this mapping matters
+## Start here
 
-A favourable evaluation provides evidence for a claim. It does not, by itself, establish that the evidence remains applicable to a different activity, configuration, policy or period of reliance.
+- **AI safety / assurance researchers:** [UK AISI's contribution and the research question](#1-where-uk-aisi-has-reached-and-the-question-we-study) → [one example](#2-one-example-through-the-research-question) → [precise source mapping](#5-mapping-to-uk-aisi-technical-best-practices).
+- **Formal methods researchers:** [definitions and assumptions](#3-the-mathematical-contract) → [seven statements with proof dependencies](#4-theorem-by-theorem-review-map) → [reproduction and review workspace](#6-reproduce-and-review-in-lean) → [questions for review](#7-questions-for-independent-review).
+- **日本語のレビュー案内:** 英国側が既に扱う評価証拠の適用限界・再利用・再評価を出発点に、何が判定を保存する必要十分条件になるか、論理的な利用許可の回復後も過去の利用に関する義務が残るかを検証します。まず §1–2、次に §3–4 の定理・前提・依存証明、最後に §6–7 の再現手順と反証・改善の観点をご確認ください。英国側の未達成事項と断定するものではありません。
 
-The UK's discussion drafts address this distinction directly. In particular, [U-RD, Principle 1, practice 2(c)](#primary-sources) discusses the conditional reuse of prior evidence and arguments when they remain applicable, with explicit limits. Other practices address the limits of evaluations, review, authorised risk acceptance and reassessment. The precise question of evidence sufficiency matters both for assurance quality and for responsible reuse of assurance work.
+## 1. Where UK AISI has reached, and the question we study
 
-**Our contribution is to connect three mathematical questions in one checked reference model:**
+UK AISI's December 2026 [technical best practice discussion drafts](#primary-sources) represent substantial work on evidence-backed safety decisions. They are not merely a call for more evaluation or logging. Earlier safety-case research, including the related work cited below, already reasons about the adequacy and limits of evidence and the treatment of counterevidence.
 
-1. **Evidence sufficiency:** Can the declared evidence distinguish worlds in which a particular reliance goal holds from worlds in which it does not?
-2. **Context-relative reuse:** Under the stated observation assumptions, which retained evidence preserves the assurance judgement across every declared context?
-3. **Continuing responsibility:** How do the supported goal and the logical admission decision relate, and what review obligation remains after a prior basis for reliance is lost?
-
-This is AI Assurance's goal-relative mathematical approach to assurance. It draws on the published [Beacon × Finite Closure foundations](https://github.com/GhostDriftTheory/beacon-finite-closure-foundations/tree/61a87eba4c0c059c944474bbfd4c0d06c44b4a0f) and the [assurance asset reuse research](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/a3010621baacf614f2ea6ffc1115c526f9167f40): begin with the particular guarantee objective rather than the amount of information collected. The actual Lean dependency here is the fixed Responsibility OS / Japan mapping / Gray-Zone formal baseline below, not a new implementation or integration of the Beacon numerical foundations.
-
-This complements empirical evaluations, claims-and-evidence argumentation, independent assessment and monitoring. It neither replaces them nor asserts that those established approaches lack rigorous mathematics.
-
-## 2. A small illustration
-
-Consider a previously evaluated internal activity and a new activity proposed as part of the same assurance class. Both may have the same favourable evaluation report. If the report does not distinguish a context where the evaluation is applicable from one where it is not, the report alone cannot provide an exact reliance decision in the declared model.
-
-The project uses the existing four-way judgement:
-
-| Judgement | Compatible worlds for the declared goal | Normal logical admission |
+| Achievement documented in the UK sources | Further formal question selected by this project | Checked connection |
 |---|---|---|
-| PASS | Nonempty; all satisfy the goal | Eligible only when the other admission and request conditions also hold |
-| FAIL | Nonempty; none satisfies the goal | Not permitted |
-| HOLD | Both satisfying and non-satisfying witnesses exist | Not permitted |
-| INCONSISTENT | No compatible worlds | Not permitted |
+| U-RD P1.2(c), P2.8–10: conditional reuse, applicability, evaluation limitations and renewed assessment | When can a report support an exact decision about the target goal, rather than merely inform it? | T1–T3: distinguishable worlds, non-vacuous support and exact four-way summary |
+| U-RD P1.2(c), P2.9–10; U-M C7; U-A P1.2(c): continued applicability, monitoring and justification for alternative reporting measures | Which retained evidence preserves the judgement in every declared context, including modelled withdrawals or policy changes? | T4: necessary **and** sufficient exclusion of critical worlds |
+| U-RD P3–5; U-M C2 and C6–7: review, responsibility for risk acceptance, reassessment and intervention | How can the evidence judgement constrain normal logical admission, and how can a prior reliance episode remain subject to review? | T5–T7: scoped admission and review-duty persistence |
 
-An empty world set cannot be used to justify PASS. A counterexample in a compatible target world prevents a new PASS even when the previous source judgement was PASS. The goal, admissible world set and exactness of the positive and negative evidence projections are explicit modelling obligations, not automatically inferred from a report.
+The first column is a reading of the UK documents; the middle column is **our research formulation**, not a list of omissions identified by UK AISI or an account of everything the Institute has or has not proved. Other formal and empirical methods may also address these questions. The UK documents are voluntary discussion drafts, not regulations; their stated scopes and important exceptions are preserved in §5.
 
-Importantly, normal logical admission and real-world execution or safety are different. The reference model does not assert that a monitor catches every event, an external operation is physically blocked, or a risk owner has valid legal authority.
+### Why our approach is relevant
 
-## 3. Mathematics, checked in Lean
+The design principle of the published [Beacon × Finite Closure foundations](https://github.com/GhostDriftTheory/beacon-finite-closure-foundations/tree/61a87eba4c0c059c944474bbfd4c0d06c44b4a0f) and [assurance asset reuse research](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/a3010621baacf614f2ea6ffc1115c526f9167f40) is to start with the guarantee objective, not the amount of information collected. In this reference model the goal determines which distinctions between compatible worlds matter. This gives a semantic criterion for information sufficiency; it also makes counterevidence and changes of context explicit.
 
-[`UKAssuranceCase.lean`](UKAssuranceCase.lean) imports the existing, unchanged published modules. Seven general statements specialise or compose those results using an abstract reliance goal for normal, governed use. A further seven declarations provide small synthetic regression witnesses.
+**The contribution here is the specific composition of these public results:** connect four-valued judgement to an exact semantic summary, use it to obtain an equivalence for judgement preservation across declared contexts, and connect the same goal to scoped admission and review obligations. The Lean imports are the pinned Responsibility OS / Japan mapping / Gray-Zone baseline, not the Beacon numerical foundations themselves. This is not a new implementation of a private assurance mechanism or a claim of patent novelty, priority over all other work, or comparative superiority.
 
-| Checked statement | Meaning and exact boundary |
-|---|---|
-| `source_pass_cannot_override_target_gap` | Source PASS and a compatible target world with false applicability imply semantic support of the source goal and exclusion of target PASS. |
-| `report_collision_blocks_exact_reliance` | Two compatible worlds with the same report, one satisfying the goal and the other failing applicability, preclude an exact binary decoder from that report. |
-| `exact_four_way_iff_summary` | Given exact positive and negative projections, equality of four-way judgements is equivalent to the existing semantic summary relation for a single goal. |
-| `all_context_reuse_iff` | Given exact projections before and after retention in each declared context, preservation of the four-way judgement in every such context is equivalent to the existing critical-world exclusion condition with live, retained evidence. |
-| `normal_execution_requires_supported_reliance` | Under the supplied adapter laws and projection adequacy, normal logical execution implies the existing scoped Admission and non-vacuous support of the declared reliance goal for the same attempt. |
-| `counterexample_blocks_gate_and_opens_review` | Under the chosen normal gate, a compatible counterexample excludes logical execution and, where the exact episode was already relied upon, opens a review obligation. |
-| `loss_then_recovery_keeps_unresolved_review` | For two modelled review events concerning the same episode, recovered permission does not discharge a duty without supported disposition under the supplied closure law. The correctness of any real state transition is external. |
+## 2. One example through the research question
 
-The fourth statement concerns **judgement preservation**, not automatic authority to reuse a prior decision, proof that a new context is equivalent, or permission to discard records. The last three statements concern logical admission and obligations, not physical intervention or legal accountability decisions.
+Suppose an internal AI activity was evaluated favourably in a source configuration. It is proposed for reuse in a target configuration. The same report could describe both of the following target worlds:
 
-The contribution is the specific formal connection among the four-valued evidence judgement, context-indexed retention equivalence, scoped admission, and persistence of unresolved review duties. The underlying mathematical concepts and results are reused from the linked public work; we make no claim to have invented assurance cases, counterevidence, formal verification or lifecycle assurance. No assertion of patent novelty or comparative superiority is made.
+| Compatible world | Report | Applicable to target use? | Whole declared reliance goal |
+|---|---|---|---|
+| A | Favourable | Yes | True (other conditions satisfied) |
+| B | Favourable | No | False |
 
-### Formal baseline
+This is an illustrative model, not data from a UK system. Assume both worlds are compatible with the target evidence and the source evidence had a nonempty set of only satisfying worlds.
 
-- [Responsibility OS — Japan AI Guidelines mapping](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/tree/3664d5cd7cadf6419d321503e5a98bac3285bb23), commit `3664d5cd7cadf6419d321503e5a98bac3285bb23`: `JPAIGuidelinesMapping.lean` and `AISICompositionalAssuranceCase.lean`.
-- [Gray-Zone Assurance](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean), commit `d42fc3034bf409eab84012c73bc8de2a8235f2fc`: `GrayZone/Core.lean`.
-- [Responsibility OS Kernel](https://github.com/GhostDriftTheory/responsibility-os-kernel/tree/9b4e7d25572f3a1e114508bdf1a2d62349e83993), commit `9b4e7d25572f3a1e114508bdf1a2d62349e83993`: upstream dependency of the Japanese mapping.
+1. The source can be PASS while the target is HOLD. The shared report cannot, alone, be an exact binary decoder of the goal (T1, T2). It can nevertheless be useful evidence. See the [actual two-world witness](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L184-L224).
+2. An applicable additional evidence item might exclude B. If the declared projections are exact and a nonempty set of only satisfying worlds remains, the target is PASS. To preserve a judgement when evidence is retained or withdrawn, one must exclude the critical worlds in **each declared context**, not just this one (T3, T4).
+3. A target PASS is still not an execution entitlement. The existing admission conditions and the rest of the normal capture conditions must hold for the same attempt (T5).
+4. If the exact episode was already relied upon and an exact projection includes a compatible counterexample, the chosen gate denies normal logical execution and opens a review duty (T6).
+5. When logical permission later recovers, the prior episode's duty persists if no supported disposition is available under the closure law (T7). This does not model the physical pause, restart, or a legal determination of responsibility.
 
-The central published foundations include the exact-decoder/fibre-constancy equivalence, evidence retention and future-retention equivalences, four-way projections, admission and scoped review obligations. The UK module introduces no new computational mechanism for obtaining or validating evidence.
+The existing four-way judgement distinguishes mixed compatible worlds, an empty world set and a supported negative result:
 
-## 4. Mapping to UK AISI technical best practices
+| Verdict | Compatible worlds for the goal, assuming exact projections | Normal logical gate |
+|---|---|---|
+| PASS | Nonempty, all satisfy the goal | Eligible subject to all other conditions |
+| FAIL | Nonempty, none satisfies the goal | No permission |
+| HOLD | Both a satisfying and a non-satisfying world exist | No permission |
+| INCONSISTENT | Empty | No permission |
+
+The first two-world witness is implemented in Lean. The full sequence is an explanatory reading of the general statements, not a single simulated or observed end-to-end lifecycle.
+
+## 3. The mathematical contract
+
+The model uses externally specified semantic predicates, not a procedure for choosing or validating them.
+
+- **Goal:** [`RelianceGoal.good`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L25-L39) conjoins claim support, applicability, current controls, review accounted for, and scoped owner authorisation. This is our conservative normal-path modelling choice, not a verbatim UK requirement. Review accounted for does not mean reviewer assent or veto.
+- **Worlds and exactness:** [`Worlds`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L105-L114) contains the base worlds satisfying every live evidence predicate. [`ExactProjection`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L278-L299) requires the positive and negative support bits to be present exactly when corresponding compatible-world witnesses exist. [`Guaranteed`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L20-L23) requires a nonempty world set and universal goal truth. An empty domain cannot yield semantic PASS. Neither evidence coverage nor the validity of the domain is proved by assuming exactness.
+- **Information sufficiency:** [`HasExactDecoder` and `FiberConstant`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L266-L290) state the existence of a deterministic Boolean decoder correct on the declared domain and the constancy of goal truth on each observation fibre, respectively. The existing equivalence connects the two. This is a semantic existence result, not an efficient or automatically synthesised checker.
+- **Retention:** [`SameSummary` and `Critical`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L45-L60) define summary equality (preservation of nonemptiness and both definite verdicts) and criticality, respectively. A critical world would overturn one of those properties if admitted. [`future_retention_iff_hits`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L138-L155) applies this to every context in a declared family. Retaining only a subset of live evidence can enlarge the compatible-world set; each critical base world must still be excluded by some live retained item.
+- **Admission:** [`Admission` and `AdapterLaws`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/JPAIGuidelinesMapping.lean#L185-L206) are the existing seven-part postcondition and adapter obligations. [`guarded`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L401-L408) adds the PASS test to the existing check. For T5, the adapter's soundness and the exactness of the projection must be established separately for the actual attempt.
+- **Continuity:** [`ScopeKey`, `AuthorizedClose`, `nextDuties`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L309-L334) identify a scope and its generation, define episode-specific authorised closure and update duties; a new duty has priority over simultaneous closure. [`ResultCloseLaw`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L522-L534) requires every authorised close to have a supported result for its target episode. T7 assumes this external law; it does not establish that a real disposition was recorded.
+
+These public contracts are the relevant mathematical interfaces. In particular, applicability, the context family, real-world identity, observation completeness, and the support of a disposition are not consequences of the Lean checker accepting the theorem.
+
+## 4. Theorem-by-theorem review map
+
+The links lead to immutable source revisions (the UK formal source is unchanged from the baseline commit). T1–T7 are reading labels, not additional theorem names.
+
+| Statement in UK Lean | Premise → conclusion | Main upstream dependency to inspect |
+|---|---|---|
+| T1 [`source_pass_cannot_override_target_gap`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L44-L54) | Exact source and target projections; source PASS; target world with false applicability → semantic source guarantee **and** target non-PASS | [`pass_gray_iff`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L286-L299), [`withdrawal_counterexample_blocks_pass`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L386-L396) |
+| T2 [`report_collision_blocks_exact_reliance`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L59-L66) | Same report for two compatible worlds, one satisfying the goal and one failing applicability → no exact Boolean decoder from that report | [`exact_decoder_iff_fiber_constant`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L266-L290) |
+| T3 [`exact_four_way_iff_summary`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L71-L100) | Both projections exact → equality of four-way verdicts **iff** semantic summary equality for one goal | [exact projection and verdict equivalences](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L278-L359); [`SameSummary`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L45-L53) |
+| T4 [`all_context_reuse_iff`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L106-L122) | Exact projections before and after retention in every declared context → verdict preservation in all those contexts **iff** each critical base world has a live retained exclusion witness | T3; [`future_retention_iff_hits`](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean#L138-L155) |
+| T5 [`normal_execution_requires_supported_reliance`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L132-L141) | Adapter laws, exact projection and normal logical execution → existing admission and non-vacuous support of all five goal conditions for the same attempt | [`guarded_execution_assured`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L447-L458) |
+| T6 [`counterexample_blocks_gate_and_opens_review`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L146-L157) | Exact projection, compatible bad world, prior reliance on the exact episode → no normal logical execution and a review duty | [`nonpass_never_executes`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L438-L445), [`nonpass_opens_review`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L508-L520) |
+| T7 [`loss_then_recovery_keeps_unresolved_review`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L162-L182) | T6 loss, modelled recovery, closure law, absence of supported result → review duty remains through the two events for that episode | T6; [`recovered_gate_without_result_preserves_review`](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/blob/3664d5cd7cadf6419d321503e5a98bac3285bb23/AISICompositionalAssuranceCase.lean#L525-L548) |
+
+The mathematical centre of T4, stated in words, is an equivalence under exact projection: judgement preservation for all declared contexts holds exactly when every critical base world in every such context is excluded by at least one live, retained evidence item. The guarantee goal, rather than the size of the record, determines which possible worlds are critical.
+
+**Suggested proof order:** local witness → T1/T2 → T3/T4 → T5/T6 → T7. T3 proves the converse to the existing summary-to-verdict result for the single goal; T4 uses T3 in both directions with the existing context retention equivalence. T7 uses the actual two-step next-duty relation, with no assumption that recovery itself constitutes disposition. T1, T2 and T5 largely specialise existing results; their value in this mapping is their explicit role in the common reliance-goal contract.
+
+The fourth statement is judgement preservation, **not** automatic authority to reuse a decision, a proof that new contexts are equivalent, a minimum-evidence algorithm, or permission to delete records. T5–T7 concern modelled logical admission and obligations, not physical enforcement or legal accountability.
+
+### Immutable formal baseline
+
+- [Responsibility OS — Japan AI Guidelines mapping](https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping/tree/3664d5cd7cadf6419d321503e5a98bac3285bb23), `3664d5cd7cadf6419d321503e5a98bac3285bb23`: `JPAIGuidelinesMapping.lean`, `AISICompositionalAssuranceCase.lean`.
+- [Gray-Zone Assurance](https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/d42fc3034bf409eab84012c73bc8de2a8235f2fc/GrayZone/Core.lean), `d42fc3034bf409eab84012c73bc8de2a8235f2fc`: `GrayZone/Core.lean`.
+- [Responsibility OS Kernel](https://github.com/GhostDriftTheory/responsibility-os-kernel/tree/9b4e7d25572f3a1e114508bdf1a2d62349e83993), `9b4e7d25572f3a1e114508bdf1a2d62349e83993`: dependency of the Japanese mapping.
+
+## 5. Mapping to UK AISI technical best practices
 
 The three documents in [Primary sources](#primary-sources) are voluntary discussion drafts, not regulations or a compliance checklist. Their principal scopes concern high-stakes internal frontier AI activities, the monitoring of higher-risk internal AI use, and reporting on AI R&D automation, respectively. This mapping selects local mathematical correspondences; it does not represent full coverage of any document.
 
@@ -92,38 +124,71 @@ The three documents in [Primary sources](#primary-sources) are voluntary discuss
 
 The adopted reliance goal is a conservative modelling choice for the normal path. It includes support, applicability, current controls, accounting for the applicable review procedure and external scoped owner authorisation. In particular, accounting for review concerns is not identical to the reviewer's agreement. This interpretation also does not turn every non-PASS into a universal legal requirement to stop all real activity.
 
-## 5. Verification and reproducibility
+## 6. Reproduce and review in Lean
 
-The source is checked with Lean 4.26.0 against fixed upstream commits. [`verify.sh`](verify.sh) fetches new upstream checkouts, verifies the expected ten dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese baseline and checks the three dependent modules and the UK module with warnings treated as errors. The audit of all 14 UK theorem declarations allows only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); the UK source contains no `sorry`, `admit`, `native_decide` or new axiom. [`check_finite.py`](check_finite.py) independently checks bounded abstract semantics, not operational software.
+The five-file repository contains one README, one Lean module, one finite semantic checker, one verification script and one workflow. There is no additional package to install from this repository.
 
-With Lean/Lake 4.26.0, Git, Bash, Python 3, GNU coreutils and network access to the public upstream repositories and Mathlib cache:
+**Prerequisites:** Linux or a compatible Bash environment, Lean/Lake 4.26.0 (an elan-managed toolchain is fine), Git, Python 3, GNU coreutils and network access to the public upstream repositories and Mathlib cache.
+
+### Reproduce the CI check
 
 ```sh
 bash verify.sh
 ```
 
-The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean release archive, and calls the same verification script. It has no write permission for the repository.
+The script fetches fresh upstream checkouts, verifies 10 dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese dependency, checks JP, Gray-Zone, the AISI addition and the UK module with warnings as errors, audits all 14 UK theorem declarations, and runs the independent finite Python regressions. The default temporary workspace is removed on exit. The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean archive, calls the same script, and has no repository write permission.
 
-**Verification record (22 December 2026):** the shipped workflow's two shell steps (pinned Lean installation and verification) completed successfully in a fresh local Linux environment with isolated home, cache and temporary directories, newly fetched upstream sources, and a fresh Mathlib download. The same workflow passed static validation with actionlint 1.7.7. This is a local reproduction of the workflow's verification steps, not an observed run on GitHub Actions; hosted CI had not yet been executed at the time of this local verification. The workflow badge above reports its subsequent status.
+### Prepare a local workspace for authorised reviewers
 
-| Check | Result |
+Run from the cloned UK repository (use a **new, non-existing directory**):
+
+```sh
+bash verify.sh --review-dir "$PWD/../uk-assurance-review"
+cd ../uk-assurance-review/jp
+lake env lean -DwarningAsError=true UKAssuranceCase.lean
+```
+
+Open the resulting `jp` folder (not the original UK repository) in a Lean-enabled editor, then open `UKAssuranceCase.lean`. It contains the verified public baseline and local source copies for navigation, with Lean interface files for the imported JP and Gray-Zone results. The option performs the full normal verification and rechecks the actual local UK source copy. Local preparation and four cross-module definition lookups plus hover were tested using the Lean language server (not an editor GUI). No remote repository is modified, and existing directories are rejected rather than overwritten. A failed preparation leaves an explicitly incomplete folder for inspection; use a different new directory for a fresh attempt.
+
+For reviewers who have permission to modify the code, experiments belong in that local workspace; the fixed baseline itself should be kept separately for comparison. Do not treat edited proofs as the verified baseline, and re-run Lean and relevant tests for any changes. This convenience option does not grant a licence beyond the rights notice below.
+
+### Verification record and scope
+
+The formal source and finite regressions are identical to the [baseline commit](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/commit/056e52ace71ca145bcf01ceed4d9ab6daa66c83f), which passed the [hosted GitHub Actions run](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/runs/51069279679). The badge links to current workflow status; the baseline record does not assert that any later revision has passed. The workflow's shell steps were also independently reproduced in a fresh local Linux environment and statically validated with actionlint 1.7.7.
+
+| Baseline check | Result |
 |---|---|
-| Lean release archive integrity | SHA-256 match |
-| Fixed dependency revisions / upstream source hashes | 10/10 and 4/4 matched |
-| Upstream build and source checks | Pass (633 Lake jobs in build) |
-| UK Lean declarations and axiom audit | 14/14 passed |
+| Lean archive integrity | SHA-256 match |
+| Dependency revisions / source hashes | 10/10 and 4/4 matched |
+| Build and explicit dependent-module source checks | Passed |
+| UK Lean theorems and axiom audit | 14/14 passed (7 general, 7 synthetic) |
 | Finite semantic regressions | 66,561/66,561 passed |
-| Workflow static validation | Pass |
+| Workflow static validation | Passed |
 
-The unchanged upstream kernel produced 17 unused-simp-argument warnings during its ordinary dependency build. The explicit source checks of JP, Gray-Zone, the AISI addition and the UK module all passed with warnings treated as errors; no linter was disabled and no upstream source was altered.
+The allowed axiom set for the 14 UK declarations is `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `admit`, `native_decide` or new axiom appears in the UK source. The unchanged upstream kernel produced 17 unused-simp-argument warnings in the ordinary build; the explicit strict module checks passed and no upstream source or linter was modified.
 
 Verified SHA-256:
 - `UKAssuranceCase.lean`: `749a5d230b858501f37cff83361e5ce4315da0c40751c63ef7b2fcee1613a29b`
 - `check_finite.py`: `42ff8392a71f934ae534ebd9a2b47a0a550e2e80fb84056433ca8aaa538b7835`
 
-The finite checks count 512 four-way/summary cases, 65,536 retention cases, 512 decoder cases and one present-vs-later-context witness. These 66,561 cases are finite synthetic combinations, not observations of UK frontier AI systems, a performance benchmark, or evidence of real-world safety. The general Lean results do not depend on these finite regressions.
+The finite checks cover 512 four-way/summary cases, 65,536 retention cases, 512 decoder cases and one present-vs-later-context witness. They are synthetic finite combinations, not observations of UK systems, a performance benchmark, or evidence of real-world safety. The general proofs do not depend on those regressions.
 
-The upstream mathematical contracts are explicit premises. The model does not validate the chosen worlds, evidence authenticity, completeness of the evidence projections, interpretation of the goal or applicable policy, the real correspondence of `AdapterLaws`, the completeness of observed events, the binding of episode identity to actual operations, actual reviewer independence, legal authority or supported disposition. Obtaining those facts and verifying real-world implementation require separate evidence.
+## 7. Questions for independent review
+
+We invite critical assessment of the mathematical connection, including counterexamples, alternative formalisations and limits. A conclusion in favour of this approach is not a condition of review.
+
+| Review question | Where to start |
+|---|---|
+| Does the goal faithfully represent the selected normal-path problem without equating independent review with approval? Are other goals needed? | §1, U-RD P1–5; `RelianceGoal.good` |
+| Are the positive and negative projection assumptions strong enough, non-vacuous, and clearly distinguished from evidence authenticity and real-world coverage? | T1–T3; `ExactProjection`; the two-world witness |
+| Does the equivalence in T4 cover all four verdicts, including inconsistent and mixed reference cases? Is a context omitted, or is a weaker/stronger statement appropriate? | T3/T4; `SameSummary`, `Critical`; finite present-vs-later witness |
+| Is the logical decision bound to the same attempt and goal? Which additional obligations would establish an actual checker-to-system link? | T5; `Admission`, `AdapterLaws`, `guarded` |
+| Does the review duty remain scoped to the correct generation? What is required to model real event completeness and a supported disposition? | T6/T7; `ScopeKey`, `nextDuties`, `ResultCloseLaw` |
+| Would a different formalism express the same composition more directly? Which conclusions are specific to the mapping versus already known? | §3–4 and related work |
+
+A useful review record identifies the pinned commit, theorem or source clause, assumptions, and either an objection/counterexample or a proposed improvement; distinguish a proof-level issue from a domain-model, implementation or policy issue. Any proposed safety recommendation should be labelled separately from the UK source interpretation and the Lean theorem. In particular, the model does not establish risk-model completeness, evidence authenticity, real event capture, monitor effectiveness, legal authority, reviewer independence, physical blocking, or real-world implementation correctness. Those need independent supporting evidence.
+
+For research references, cite AI Assurance, Inc., *Responsibility OS × UK AI Assurance*, v0.1.0 formal baseline (22 December 2026), with the exact reviewed commit and theorem name; cite UK AISI's original documents directly for their recommendations.
 
 ## Primary sources
 

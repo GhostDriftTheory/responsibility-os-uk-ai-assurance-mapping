@@ -5,8 +5,21 @@
 # Fetch immutable upstream commits into a fresh temporary directory.
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-tmp="$(mktemp -d)"
-trap 'rm -rf -- "$tmp"' EXIT
+review=0
+if [[ $# == 0 ]]; then
+  tmp="$(mktemp -d)"
+  trap 'rm -rf -- "$tmp"' EXIT
+elif [[ $# == 2 && "$1" == "--review-dir" && -n "$2" ]]; then
+  # Never replace or delete an existing caller-owned directory.
+  # mkdir (without -p) atomically fails if the requested path exists.
+  mkdir -- "$2"
+  tmp="$(cd -- "$2" && pwd -P)"
+  review=1
+  trap 'rc=$?; if [[ $rc != 0 ]]; then printf "Review preparation failed; incomplete workspace retained: %s\n" "$tmp" >&2; fi' EXIT
+else
+  echo "Usage: $0 [--review-dir NEW_DIRECTORY]" >&2
+  exit 2
+fi
 export MATHLIB_NO_CACHE_ON_UPDATE=1
 jprev=3664d5cd7cadf6419d321503e5a98bac3285bb23
 grayrev=d42fc3034bf409eab84012c73bc8de2a8235f2fc
@@ -16,9 +29,6 @@ fetch() {
   git -C "$1" fetch --depth=1 origin "$3"
   git -C "$1" checkout -q --detach FETCH_HEAD
 }
-if [[ $# != 0 ]]; then
-  echo "Usage: $0" >&2; exit 2
-fi
 jp="$tmp/jp"; gray="$tmp/gray"
 fetch "$jp" https://github.com/GhostDriftTheory/responsibility-os-jp-ai-guidelines-mapping.git "$jprev"
 fetch "$gray" https://github.com/GhostDriftTheory/beacon-gray-zone-assurance.git "$grayrev"
@@ -63,8 +73,8 @@ lake exe cache get Mathlib.CategoryTheory.Grothendieck Mathlib.CategoryTheory.Ad
 lake build JPAIGuidelinesMapping
 lake env lean -DwarningAsError=true JPAIGuidelinesMapping.lean
 mkdir -p .lake/build/lib/lean/GrayZone
-lake env lean -DwarningAsError=true --root="$gray" -o .lake/build/lib/lean/GrayZone/Core.olean "$gray/GrayZone/Core.lean"
-lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AISICompositionalAssuranceCase.olean AISICompositionalAssuranceCase.lean
+lake env lean -DwarningAsError=true --root="$gray" -o .lake/build/lib/lean/GrayZone/Core.olean -i .lake/build/lib/lean/GrayZone/Core.ilean "$gray/GrayZone/Core.lean"
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AISICompositionalAssuranceCase.olean -i .lake/build/lib/lean/AISICompositionalAssuranceCase.ilean AISICompositionalAssuranceCase.lean
 lake env lean -DwarningAsError=true --root="$here" -o "$tmp/UKAssuranceCase.olean" "$here/UKAssuranceCase.lean" 2>&1 | tee "$tmp/axioms.log"
 python3 -E -B - "$here/UKAssuranceCase.lean" "$tmp/axioms.log" <<'PY'
 import re, sys
@@ -82,4 +92,22 @@ print(f"Axiom audit: {len(entries)} checked declarations; allowed axioms only")
 PY
 python3 -E -B "$here/check_finite.py"
 sha256sum "$here/UKAssuranceCase.lean" "$here/check_finite.py"
+if [[ "$review" == 1 ]]; then
+  # Source-only copies for local navigation and experimentation, never pushed.
+  # The upstream Git checkouts and the original UK module are not modified.
+  [[ ! -e "$jp/UKAssuranceCase.lean" && ! -L "$jp/UKAssuranceCase.lean" ]]
+  [[ ! -e "$jp/GrayZone" && ! -L "$jp/GrayZone" ]]
+  mkdir -- "$jp/GrayZone"
+  cp -- "$here/UKAssuranceCase.lean" "$jp/UKAssuranceCase.lean"
+  cp -- "$gray/GrayZone/Core.lean" "$jp/GrayZone/Core.lean"
+  cmp -- "$here/UKAssuranceCase.lean" "$jp/UKAssuranceCase.lean"
+  cmp -- "$gray/GrayZone/Core.lean" "$jp/GrayZone/Core.lean"
+  # Re-check the actual editable copy in its Lake project (not the original path).
+  lake env lean -DwarningAsError=true UKAssuranceCase.lean
+  git -C "$jp" diff --exit-code HEAD -- .
+  git -C "$gray" diff --exit-code HEAD -- .
+  printf 'Review workspace (verified baseline; not a separate published project): %s\n' "$jp"
+  printf 'Open %s in a Lean-enabled editor; or: cd %q && lake env lean -DwarningAsError=true UKAssuranceCase.lean\n' "$jp" "$jp"
+  printf 'Review edits are local and must be re-verified separately.\n'
+fi
 echo "Verification completed."
