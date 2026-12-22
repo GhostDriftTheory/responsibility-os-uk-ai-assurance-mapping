@@ -165,7 +165,7 @@ The formal source and finite regressions are identical to the [baseline commit](
 | Finite semantic regressions | 66,561/66,561 passed |
 | Workflow static validation | Passed |
 
-The allowed axiom set for the 14 UK declarations is `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `admit`, `native_decide` or new axiom appears in the UK source. The unchanged upstream kernel produced 17 unused-simp-argument warnings in the ordinary build; the explicit strict module checks passed and no upstream source or linter was modified.
+The allowed axiom set for the 14 UK declarations is `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `admit`, `native_decide` or new axiom appears in the UK source. The unchanged upstream kernel produced 17 warnings in the ordinary build (five unused variables, eleven unused simp arguments, and one tactic suggestion); the explicit strict module checks passed and no upstream source or linter was modified.
 
 Verified SHA-256:
 - `UKAssuranceCase.lean`: `749a5d230b858501f37cff83361e5ce4315da0c40751c63ef7b2fcee1613a29b`
