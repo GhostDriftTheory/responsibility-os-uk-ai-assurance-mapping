@@ -80,7 +80,7 @@ theorem amount_bump (q : List Nat) (w : World) (j k : Nat)
     by_cases hj : a=j
     · subst a
       have hja : j∉as := hnd.1
-      simp [amount,bump,wj,hne,hja,Ne.symm hne] at z ⊢
+      simp [amount,bump,wj,hja,Ne.symm hne] at z ⊢
       by_cases hk : k∈as <;> simp [hk] at z ⊢ <;> omega
     · by_cases hk : a=k
       · subst a
