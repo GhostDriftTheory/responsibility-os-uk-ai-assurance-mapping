@@ -31,9 +31,13 @@ jobs:
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.26.0-linux/bin" >> "$GITHUB_PATH"
 
+      - name: Verify public assurance liveness theorems, comparative benchmark and pinned data
+        shell: bash
+        run: bash verify.sh --liveness-only
+
       - name: Verify fixed upstream sources, Lean proofs and finite regressions
         shell: bash
-        run: bash verify.sh
+        run: bash verify.sh --baseline-only
 
       - name: Verify bounded UK AISI research reference checks (offline)
         shell: bash

@@ -5,6 +5,53 @@
 # Fetch immutable upstream commits into a fresh temporary directory.
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# The new public model is independently verifiable without Mathlib or private
+# sources. The full data-source check uses only immutable public snapshots.
+verify_liveness() (
+  set -euo pipefail
+  local dst
+  dst="$(mktemp -d)"
+  trap 'rm -rf -- "$dst"' EXIT
+  lean --version | tee "$dst/lean.log"
+  grep -Eq 'version 4\.26\.0,.*commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562,' "$dst/lean.log"
+  lean -DwarningAsError=true --root="$here" -o "$dst/AssuranceLiveness.olean" "$here/AssuranceLiveness.lean" 2>&1 | tee "$dst/liveness.log"
+  # Fetch only the pinned upstream formal core, not a bundled copy or runtime.
+  mkdir -p "$dst/PC2"
+  curl --fail --location --retry 3 --silent --show-error \
+    https://raw.githubusercontent.com/consequential-ai/proof-carrying-contracts/5d0b54505fa15f175bf0142dc9dd30eda767cdca/lean/PC2/Basic.lean \
+    --output "$dst/PC2/Basic.lean"
+  echo "284be3abe66a925e43fa0bd534dd2ce04cf4839a720a55bf22a9ce788957056f  $dst/PC2/Basic.lean" | sha256sum -c -
+  lean --root="$dst" -o "$dst/PC2/Basic.olean" "$dst/PC2/Basic.lean"
+  LEAN_PATH="$dst" lean -DwarningAsError=true --root="$here" -o "$dst/LivenessPC2.olean" "$here/LivenessPC2.lean" 2>&1 | tee "$dst/pc2.log"
+  python3 -E -B - "$here/AssuranceLiveness.lean" "$dst/liveness.log" "$here/LivenessPC2.lean" "$dst/pc2.log" <<'PY_AUDIT'
+import re, sys
+from pathlib import Path
+for source, log in zip(sys.argv[1::2], sys.argv[2::2], strict=True):
+    src, output = (Path(x).read_text() for x in (source, log))
+    assert not re.search(r'\b(sorry|admit|native_decide)\b|^\s*(axiom|constant)\s', src, re.M)
+    namespace, = re.findall(r'^namespace (\w+)\s*$', src, re.M)
+    declared = re.findall(r'^theorem\s+(\w+)\b', src, re.M)
+    expected = {namespace + '.' + name for name in declared}
+    entries = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", output, re.S)
+    assert len(expected) == len(declared) == len(entries) and len(expected) > 0
+    assert {name for name, _ in entries} == expected
+    for name, axioms in entries:
+        assert {x.strip() for x in axioms.split(',') if x.strip()} <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
+    print(f"{namespace} axiom audit: {len(entries)} / {len(expected)} declarations")
+PY_AUDIT
+  python3 -E -B "$here/check_liveness.py" --verify
+  python3 -E -B "$here/check_public_liveness_data.py" --fetch
+  sha256sum "$here/AssuranceLiveness.lean" "$here/LivenessPC2.lean" "$here/check_liveness.py" "$here/liveness_results.json" "$here/check_public_liveness_data.py"
+)
+if [[ $# == 1 && "$1" == "--liveness-only" ]]; then
+  verify_liveness
+  exit 0
+fi
+baseline_only=0
+if [[ $# == 1 && "$1" == "--baseline-only" ]]; then
+  baseline_only=1
+  shift
+fi
 review=0
 if [[ $# == 0 ]]; then
   tmp="$(mktemp -d)"
@@ -17,7 +64,7 @@ elif [[ $# == 2 && "$1" == "--review-dir" && -n "$2" ]]; then
   review=1
   trap 'rc=$?; if [[ $rc != 0 ]]; then printf "Review preparation failed; incomplete workspace retained: %s\n" "$tmp" >&2; fi' EXIT
 else
-  echo "Usage: $0 [--review-dir NEW_DIRECTORY]" >&2
+  echo "Usage: $0 [--review-dir NEW_DIRECTORY | --baseline-only | --liveness-only]" >&2
   exit 2
 fi
 export MATHLIB_NO_CACHE_ON_UPDATE=1
@@ -109,5 +156,8 @@ if [[ "$review" == 1 ]]; then
   printf 'Review workspace (verified baseline; not a separate published project): %s\n' "$jp"
   printf 'Open %s in a Lean-enabled editor; or: cd %q && lake env lean -DwarningAsError=true UKAssuranceCase.lean\n' "$jp" "$jp"
   printf 'Review edits are local and must be re-verified separately.\n'
+fi
+if [[ "$baseline_only" == 0 ]]; then
+  verify_liveness
 fi
 echo "Verification completed."

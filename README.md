@@ -4,27 +4,32 @@
 
 **Purpose-grounded assurance liveness for frontier AI: sustaining justified decisions under changing evidence, authorized goals and finite resources.**
 
-Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 formal baseline (unchanged) · public evidence report, 24 December 2026 · comparative research findings, 25 December 2026
+Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 formal baseline (unchanged) · public evidence report, 24 December 2026 · independently reproducible assurance liveness research, 25 December 2026
 
 **Research question:** How can an evaluator sustain justified, timely safety and reliance decisions as autonomous activity continues, authorized goals and evidence change, and resources remain finite — without making assurance activity itself the objective, weakening required safety coverage, or losing historical review duties?
 
 **Public formal baseline:** A checked, conditional connection between exact information sufficiency, four-valued evidence judgement, context-indexed retention equivalence, scoped admission and episode-specific review duties. Seven general Lean statements and seven synthetic witnesses use existing public mathematical foundations. This is not an official UK Government or UK AISI specification, complete safety case, conformity assessment, certification, or operational safety claim. No endorsement or affiliation is implied.
 
-## Main research contribution: assurance liveness and the integration principle
+## Main research contribution: reproducible assurance liveness and the integration principle
 
-**[New comparative findings and proposed independent challenge → ASSURANCE_LIVENESS.md](ASSURANCE_LIVENESS.md)**
+**[Read the research, formal results and executed comparison](ASSURANCE_LIVENESS.md).**
 
-AI Assurance, Inc.'s **Beacon × Finite Closure** starts from an authorized assurance objective, derives the evidence distinctions needed for that objective, establishes a scoped conclusion, and preserves the validity and review obligations of that conclusion through change. It is the integration of these capabilities, not the mere presence of a goal model, proof engine, cache or scheduler, that is the subject of the comparison.
+AI Assurance, Inc.'s Beacon × Finite Closure starts from an authorized substantive objective, derives decision-relevant evidence requirements, establishes a scoped conclusion and maintains its validity and independent review obligations as circumstances change. The new public consequence model isolates **when the architecture matters even with an ideal verifier and scheduler**:
 
-- **Structural advantage under a defined information and resource contract.** Our internally machine-checked research establishes a strict separation from fixed-observation catalogue architectures, even with favourable exact observations, unrestricted downstream inference and ideal scheduling. A goal-derived, qualified observation coupled with finite closure can sustain decisions in a resource region that those architectures cannot reach under the same contract. Additional acquisition or suitably qualified dynamic observations can overcome the limitation; an equivalent integrated general method ties.
-- **Assurance must not become an end in itself.** The study establishes conditional counterexamples in which maximizing optional assurance outputs or giving unconditional priority to unnecessary revalidation of accumulated artefacts eventually prevents eligible activity from proceeding. A better verifier or cheaper observation alone does not cure the mistaken objective. A collection of individually sound tools without a purpose-governed integration contract can therefore be structurally inferior in long-running agentic activity, even when their local optimisation is excellent. Mandatory safety checks and genuinely outstanding review obligations must not be dropped; other properly goal-grounded methods can also avoid this failure.
-- **Longitudinal comparative finding.** In an internally reproduced synthetic stress workload of 220,000 eligible opportunities, the proposed integration completed all eligible modelled operations by the deadline, against an optimistic upper bound of about 89.5% for any fixed catalogue or adaptive per-instance formation method under the studied resource and cost constraints. A general method given equivalent integrated capabilities also completed 100%. These are results of a declared model and assumed costs, not measured frontier-model safety, deployment costs or operational throughput.
+- **Information-theoretic separation, not a selected performance claim.** [38 Lean theorem declarations](AssuranceLiveness.lean) establish, among other consequences, a necessary-and-sufficient one-query certificate condition under exact nonnegative subset-sum observations; fixed-view resource ceilings; and an absorbing loss of eligible activity under optional artefact-priority policies. No physical Beacon generation, signal extraction or proprietary implementation is assumed proved.
+- **Reproducible comparison, including inconvenient outcomes.** In a public 800-request mixed stream with the same mandatory constraints, the exact goal-derived interface completed 319 of 320 eligible operations vs 253 for the optimized fixed catalogue and 242 for adaptive formation in one specified scenario. Across the full 20-condition grid it wins/ties/loses 6/8/6 against the best implemented non-equivalent arm. All supported verdicts agree with the independent reference; the equal-capability generic alternative matches it. The [complete experiment and results](ASSURANCE_LIVENESS.md#3-executed-public-comparative-experiments) also include scheduler-independent bounds (within the declared interface) and longitudinal objective-displacement tests.
+- **Independent scrutiny.** The [actual pinned PC² formal core](LivenessPC2.lean) is exercised via six additional checked theorem declarations. [Pinned public evaluation records](check_public_liveness_data.py) independently exhibit why a favorable source result or common sample identifier cannot be unconditionally transferred across runs. Equal-capability general approaches are competitive; this is a conditional structural difference, not a universal brand ranking or measured frontier-AI safety improvement.
 
-**Why this is worth studying with UK AISI:** scientific safety/control evaluation should be complemented by a falsifiable test of whether an assurance architecture can sustain correct, timely, appropriately scoped decisions under change and bounded resources. Assess decision correctness, legitimate activity coverage, unresolved cases, lifecycle costs and historical review duties together, with substantive safety and mandatory coverage as non-negotiable constraints. The [proposed independent challenge](ASSURANCE_LIVENESS.md) complements AISI's control safety cases, monitoring research, evaluation tooling and December 2026 technical best practice discussions; it does not assert an AISI-endorsed requirement.
+```sh
+bash verify.sh --liveness-only
+python3 -E -B check_liveness.py --verify
+```
 
-**Evidence status:** the new comparative findings summarize internally checked formal and computational research. They are not independently replicated or publicly reproducible from this repository. No new mathematical definitions, theorems in formal statement form, derivations, proprietary algorithms, private data, or internal implementations are released. The CI badge verifies the existing public formal baseline and bounded reference fixtures described below, **not** the new internal studies. Independent assessment of protected evidence would be subject to separate prior authorization. The study establishes a conditional advantage of the investigated integration principle, not patent novelty, universal superiority over existing methods, or empirical control efficacy.
+The first command checks the new Lean modules (and every declared theorem's axioms), reproduces the deterministic comparison, and verifies the actual public archive bytes and their data-derived findings. The second reproduces the synthetic comparison offline. **CI now checks the new research itself** in addition to the existing formal mapping and public evidence checks. The previously reported non-reproducible internal aggregates are superseded by the independently executable public experiments. All inputs of these public claims are specified; no proprietary signal construction, extraction or private data is released.
 
-The [2026 comparative research (fixed revision)](https://github.com/GhostDriftTheory/beacon-finite-closure-comparative-study-2026/tree/de650740c01a9f0e1b9f32b8192f22217fc13495) provides the wider method comparison and research criteria, including unresolved upstream purpose qualification. See the final section of [the new supplement](ASSURANCE_LIVENESS.md) for the connection.
+**Why this is relevant to UK AISI:** alongside scientific control efficacy, claim support and monitoring, test the *capacity to sustain correct assurance and appropriately scoped decisions* over long periods under finite resources. Holding unsafe or under-evidenced activity remains essential; avoid mistaking optional assurance-output volume for achievement of the protected objective. The [proposed Study D](ASSURANCE_LIVENESS.md#5-concrete-contribution-to-uk-aisi-proposed-study-d) is a falsifiable method-neutral addition to the existing AISI-related studies, not a new official requirement or endorsement.
+
+The [2026 comparative research (fixed revision)](https://github.com/GhostDriftTheory/beacon-finite-closure-comparative-study-2026/tree/de650740c01a9f0e1b9f32b8192f22217fc13495) supplies the wider comparison; the new [public study's final section](ASSURANCE_LIVENESS.md#6-connection-to-the-2026-comparative-research) explains how the downstream findings connect to it and why upstream purpose qualification is not yet proved.
 
 ## New research contribution: maintaining assurance under changing evidence and resource limits
 
@@ -45,13 +50,13 @@ python3 -E -B check_public_evidence.py
 python3 -E -B control_archive_audit.py
 ```
 
-The archive verifier has an optional source-byte mode described in the report. These checks are distinct from the existing Lean proof suite and the original 66,561 finite regressions. The actual public archive has been source-hash verified during this study; CI runs the offline, aggregate-based fixture. No private mathematics, data or new formal development is published.
+The archive verifier has an optional source-byte mode described in the report. These checks are distinct from the existing Lean proof suite and the original 66,561 finite regressions. The actual public archive has been source-hash verified during this study; CI runs the offline, aggregate-based fixture. The new independently reproducible formal development is described above; private mathematical mechanisms and data are excluded.
 
 ## Start here
 
 - **AI safety / assurance researchers:** [New comparative findings and independent challenge](ASSURANCE_LIVENESS.md) → [Public evidence and bounded reproducible checks](RESEARCH.md) → [UK AISI's contribution and the research question](#1-where-uk-aisi-has-reached-and-the-question-we-study) → [one example](#2-one-example-through-the-research-question) → [precise source mapping](#5-mapping-to-uk-aisi-technical-best-practices).
 - **Formal methods researchers:** [definitions and assumptions](#3-the-mathematical-contract) → [seven statements with proof dependencies](#4-theorem-by-theorem-review-map) → [reproduction and review workspace](#6-reproduce-and-review-in-lean) → [questions for review](#7-questions-for-independent-review).
-- **日本語のレビュー案内:** [統合原理の構造的優位性と長期保証能力に関する研究成果](ASSURANCE_LIVENESS.md)を最初にご覧ください。観測先行型の強い比較対象に対する条件付きの優位性と、不要な保証活動の目的化による適格活動の停止を内部検証しました。同等の統合能力を持つ一般法は同率です。英国側の未達成事項・実環境の安全性改善を断定しません。続いて[公開済みの証拠検証](RESEARCH.md)、§1–7 の形式基盤・反証・レビュー手順、そして2026年比較研究をご確認ください。新規数理は公開せず、CIの検証範囲は既存公開基盤に限定しています。
+- **日本語のレビュー案内:** [今回の研究成果](ASSURANCE_LIVENESS.md)には、観測先行型の情報・資源上の限界と、任意の保証活動の目的化による長期停止に関する公開定理・再現実験を収録しています。同等の統合能力を持つ一般方式との公平な比較、実際の公開評価記録の検証、英国側への方法中立の評価提案も含めています。非公開のBeacon生成・抽出過程を含めず、新規成果自体をCIで検証します。
 
 ## 1. Where UK AISI has reached, and the question we study
 
@@ -163,7 +168,7 @@ The adopted reliance goal is a conservative modelling choice for the normal path
 
 ## 6. Reproduce and review in Lean
 
-The original five-file formal baseline is retained. This research edition adds one research report and two standard-library Python reference checks (eight files total, including the existing workflow). There is no additional package to install from this repository.
+The original formal baseline is retained. The independently reproducible assurance liveness study adds public Lean proof modules, a standalone Python benchmark and fixed results, and a pinned-data audit. The new Lean proofs use the Lean standard library and an independently fetched pinned PC² core. No new third-party Python packages or model API are needed.
 
 **Prerequisites:** Linux or a compatible Bash environment, Lean/Lake 4.26.0 (an elan-managed toolchain is fine), Git, Python 3, GNU coreutils and network access to the public upstream repositories and Mathlib cache.
 
@@ -173,7 +178,7 @@ The original five-file formal baseline is retained. This research edition adds o
 bash verify.sh
 ```
 
-The script fetches fresh upstream checkouts, verifies 10 dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese dependency, checks JP, Gray-Zone, the AISI addition and the UK module with warnings as errors, audits all 14 UK theorem declarations, and runs the independent finite Python regressions. The default temporary workspace is removed on exit. The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean archive, calls the same script followed by the two independent bounded research checks, and has no repository write permission. To reproduce the entire current workflow locally, also run `python3 -E -B check_public_evidence.py` and `python3 -E -B control_archive_audit.py`.
+The script fetches fresh upstream checkouts, verifies 10 dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese dependency, checks JP, Gray-Zone, the AISI addition and the UK module with warnings as errors, audits all 14 UK theorem declarations, and runs the independent finite Python regressions. It also runs the new assurance liveness verification, including the public exact observation/resource proofs, PC² interoperability, deterministic comparative benchmark and pinned-source archive audit. The default temporary workspace is removed on exit. The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean archive, runs the new research step separately, followed by the baseline verification and two independent bounded research checks, and has no repository write permission. To reproduce the entire current workflow locally, also run `python3 -E -B check_public_evidence.py` and `python3 -E -B control_archive_audit.py`.
 
 ### Prepare a local workspace for authorised reviewers
 
@@ -191,7 +196,7 @@ For reviewers who have permission to modify the code, experiments belong in that
 
 ### Verification record and scope
 
-The formal source and finite regressions are identical to the [baseline commit](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/commit/056e52ace71ca145bcf01ceed4d9ab6daa66c83f), which passed the [hosted GitHub Actions run](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/runs/51069279679). The badge links to current workflow status; the baseline record does not assert that any later revision has passed. The workflow's shell steps were also independently reproduced in a fresh local Linux environment and statically validated with actionlint 1.7.7.
+The original UK formal source and finite regressions are identical to the [baseline commit](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/commit/056e52ace71ca145bcf01ceed4d9ab6daa66c83f), which passed the [hosted GitHub Actions run](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/runs/51069279679). The badge links to current workflow status; the baseline record does not assert that any later revision has passed. The workflow's shell steps were also independently reproduced in a fresh local Linux environment and statically validated with actionlint 1.7.7.
 
 | Baseline check | Result |
 |---|---|
@@ -202,7 +207,7 @@ The formal source and finite regressions are identical to the [baseline commit](
 | Finite semantic regressions | 66,561/66,561 passed |
 | Workflow static validation | Passed |
 
-The allowed axiom set for the 14 UK declarations is `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `admit`, `native_decide` or new axiom appears in the UK source. The unchanged upstream kernel produced 17 warnings in the ordinary build (five unused variables, eleven unused simp arguments, and one tactic suggestion); the explicit strict module checks passed and no upstream source or linter was modified.
+The original baseline record above is separate from the new assurance liveness step; see the [current workflow](.github/workflows/verify.yml) for the latter. The allowed axiom set for the 14 UK declarations is `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, `admit`, `native_decide` or new axiom appears in the UK source. The unchanged upstream kernel produced 17 warnings in the ordinary build (five unused variables, eleven unused simp arguments, and one tactic suggestion); the explicit strict module checks passed and no upstream source or linter was modified.
 
 Verified SHA-256:
 - `UKAssuranceCase.lean`: `749a5d230b858501f37cff83361e5ce4315da0c40751c63ef7b2fcee1613a29b`
@@ -249,7 +254,9 @@ These are complementary lines of work. The public formal mapping's mathematical 
 
 © 2026 AI Assurance, Inc. All rights reserved.
 
-No licence is granted to use, copy, modify, distribute, sublicense, or create derivative works from the source code in this repository except with prior written permission from the copyright holder.
+Except for the limited research-verification permission below, no licence is granted to use, copy, modify, distribute, sublicense, or create derivative works from the source code in this repository except with prior written permission from the copyright holder.
+
+**Limited research-verification permission:** AI Assurance, Inc. permits retrieval and execution of the unmodified public proof and verification files solely to independently reproduce this repository’s reported research results, without a separate evidence-access request. This permission does not extend to redistribution, modification, commercial implementation or any private technology. No patent licence is granted; third-party materials remain governed by their own terms.
 
 This reservation does not restrict rights arising under applicable law or [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), including their provisions for public repositories. Cited publications and third-party dependencies remain governed by their respective terms; this notice does not relicense them.
 
