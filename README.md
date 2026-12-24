@@ -2,17 +2,38 @@
 
 [![Verify](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml/badge.svg)](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/actions/workflows/verify.yml)
 
-**From safety-case evidence to governed use: goal-relative evidence sufficiency, reuse and continuing review duties.**
+**Purpose-grounded, resource-bounded assurance for frontier AI: from safety-case evidence to governed use, reuse and continuing review.**
 
-Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 formal baseline · researcher guide, 22 December 2026
+Independent mathematical reference mapping by **AI Assurance, Inc. (Japan)** · v0.1.0 formal baseline (unchanged) · research supplement, 24 December 2026
 
-**Research question:** Given a favourable safety-case evaluation, what information is sufficient for the particular use under consideration, what must remain available when the context changes, and what duty survives a loss and recovery of logical permission?
+**Research question:** How can an evaluator maintain a justified safety claim under changing evidence and limited resources, without replacing the authorized safety purpose with a convenient metric or mistaking a favourable historical evaluation for permission to rely on it in another context?
 
-**Result:** A checked, conditional connection between exact information sufficiency, four-valued evidence judgement, context-indexed retention equivalence, scoped admission and episode-specific review duties. Seven general Lean statements and seven synthetic witnesses use existing public mathematical foundations. This is not an official UK Government or UK AISI specification, complete safety case, conformity assessment, certification, or operational safety claim. No endorsement or affiliation is implied.
+**Formal result:** A checked, conditional connection between exact information sufficiency, four-valued evidence judgement, context-indexed retention equivalence, scoped admission and episode-specific review duties. Seven general Lean statements and seven synthetic witnesses use existing public mathematical foundations. This is not an official UK Government or UK AISI specification, complete safety case, conformity assessment, certification, or operational safety claim. No endorsement or affiliation is implied.
+
+## New research contribution: maintaining assurance under changing evidence and resource limits
+
+**[Read the public research report](RESEARCH.md).** The report makes an independent contribution to the discussion of risk documentation, monitoring and R&D automation transparency: qualify the legitimate purpose (Beacon), then establish sufficient current evidence and a bounded decision (finite closure), maintain its validity across relevant changes, and preserve independent review obligations. Safety effectiveness and required coverage take priority over reduced workload. This approach assumes authorized purpose and domain semantics; it neither determines humanity's correct safety objectives nor replaces scientific validity, containment, monitoring or real-world risk acceptance.
+
+| Research evidence | Result and interpretation |
+|---|---|
+| [Contemporary UK AISI monitor study](RESEARCH.md#2-a-checkable-public-evidence-example-policy-dependent-monitor-evaluation) | Same monitor, 0.2% vs 23.0% reported miss rates in different test conditions. Thirteen reproducible source-backed/illustrative dispositions show why the earlier estimate cannot serve as an unqualified target conclusion. The threshold in the example is fictional; no new monitor test. |
+| [Public ControlArena historical metadata](RESEARCH.md#3-independent-retrospective-check-on-historical-evaluation-metadata) | Six immutable metadata objects checked; three distinct run IDs and 60 run/sample pairs. No matched honest/attack pair by named model, protocol, parameter and revision in this subset. No estimate of control safety or usefulness. |
+| [Artificial evidence-read budget and withdrawal](RESEARCH.md#4-resource-constraints-check-correctness-before-comparing-cost) | 74 vs 120 reads in one exact two-label reference comparison; an equally capable short-circuit evaluator ties, and the one-read cap supports no PASS. All 11 initially positive joint-label cases lose PASS if either label is withdrawn. Counts are synthetic, not measured costs or online control performance. |
+| [Existing mathematical and economic results](RESEARCH.md#5-public-mathematical-and-empirical-evidence) | Verified public Lean baseline and independent replay of the published fixed-contract optimality experiments, including cases of equal cost and infeasible resource bounds. No new theorem or exclusive advantage claimed. |
+| [Independent challenge design](RESEARCH.md#6-a-falsifiable-controlarena-evaluation-for-an-independent-research-team) | Strong comparators, including optstop/Transect in both arms as appropriate, explicit expiry and applicability, separate empirical safety/usefulness and lifecycle cost accounting. The new live matched experiment remains proposed. |
+
+Run the two bounded reference checks locally without a model API or third-party Python packages:
+
+```sh
+python3 -E -B check_public_evidence.py
+python3 -E -B control_archive_audit.py
+```
+
+The archive verifier has an optional source-byte mode described in the report. These checks are distinct from the existing Lean proof suite and the original 66,561 finite regressions. The actual public archive has been source-hash verified during this study; CI runs the offline, aggregate-based fixture. No private mathematics, data or new formal development is published.
 
 ## Start here
 
-- **AI safety / assurance researchers:** [UK AISI's contribution and the research question](#1-where-uk-aisi-has-reached-and-the-question-we-study) → [one example](#2-one-example-through-the-research-question) → [precise source mapping](#5-mapping-to-uk-aisi-technical-best-practices).
+- **AI safety / assurance researchers:** [New applied research and reproducible evidence](RESEARCH.md) → [UK AISI's contribution and the research question](#1-where-uk-aisi-has-reached-and-the-question-we-study) → [one example](#2-one-example-through-the-research-question) → [precise source mapping](#5-mapping-to-uk-aisi-technical-best-practices).
 - **Formal methods researchers:** [definitions and assumptions](#3-the-mathematical-contract) → [seven statements with proof dependencies](#4-theorem-by-theorem-review-map) → [reproduction and review workspace](#6-reproduce-and-review-in-lean) → [questions for review](#7-questions-for-independent-review).
 - **日本語のレビュー案内:** 英国側が既に扱う評価証拠の適用限界・再利用・再評価を出発点に、何が判定を保存する必要十分条件になるか、論理的な利用許可の回復後も過去の利用に関する義務が残るかを検証します。まず §1–2、次に §3–4 の定理・前提・依存証明、最後に §6–7 の再現手順と反証・改善の観点をご確認ください。英国側の未達成事項と断定するものではありません。
 
@@ -126,7 +147,7 @@ The adopted reliance goal is a conservative modelling choice for the normal path
 
 ## 6. Reproduce and review in Lean
 
-The five-file repository contains one README, one Lean module, one finite semantic checker, one verification script and one workflow. There is no additional package to install from this repository.
+The original five-file formal baseline is retained. This research edition adds one research report and two standard-library Python reference checks (eight files total, including the existing workflow). There is no additional package to install from this repository.
 
 **Prerequisites:** Linux or a compatible Bash environment, Lean/Lake 4.26.0 (an elan-managed toolchain is fine), Git, Python 3, GNU coreutils and network access to the public upstream repositories and Mathlib cache.
 
@@ -136,7 +157,7 @@ The five-file repository contains one README, one Lean module, one finite semant
 bash verify.sh
 ```
 
-The script fetches fresh upstream checkouts, verifies 10 dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese dependency, checks JP, Gray-Zone, the AISI addition and the UK module with warnings as errors, audits all 14 UK theorem declarations, and runs the independent finite Python regressions. The default temporary workspace is removed on exit. The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean archive, calls the same script, and has no repository write permission.
+The script fetches fresh upstream checkouts, verifies 10 dependency revisions and four upstream source digests, obtains the required Mathlib cache, builds the Japanese dependency, checks JP, Gray-Zone, the AISI addition and the UK module with warnings as errors, audits all 14 UK theorem declarations, and runs the independent finite Python regressions. The default temporary workspace is removed on exit. The [workflow](.github/workflows/verify.yml) uses a pinned checkout action and a SHA-256-checked Lean archive, calls the same script followed by the two independent bounded research checks, and has no repository write permission. To reproduce the entire current workflow locally, also run `python3 -E -B check_public_evidence.py` and `python3 -E -B control_archive_audit.py`.
 
 ### Prepare a local workspace for authorised reviewers
 
@@ -188,7 +209,7 @@ We invite critical assessment of the mathematical connection, including countere
 
 A useful review record identifies the pinned commit, theorem or source clause, assumptions, and either an objection/counterexample or a proposed improvement; distinguish a proof-level issue from a domain-model, implementation or policy issue. Any proposed safety recommendation should be labelled separately from the UK source interpretation and the Lean theorem. In particular, the model does not establish risk-model completeness, evidence authenticity, real event capture, monitor effectiveness, legal authority, reviewer independence, physical blocking, or real-world implementation correctness. Those need independent supporting evidence.
 
-For research references, cite AI Assurance, Inc., *Responsibility OS × UK AI Assurance*, v0.1.0 formal baseline (22 December 2026), with the exact reviewed commit and theorem name; cite UK AISI's original documents directly for their recommendations.
+For research references, cite AI Assurance, Inc., *Responsibility OS × UK AI Assurance*, v0.1.0 formal baseline (22 December 2026) or the *Purpose-grounded and resource-bounded assurance for frontier AI* research supplement (24 December 2026), with the exact reviewed commit and relevant theorem or research section; cite UK AISI's original documents directly for their recommendations.
 
 ## Primary sources
 

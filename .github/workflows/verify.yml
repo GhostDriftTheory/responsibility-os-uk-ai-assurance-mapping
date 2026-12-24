@@ -34,3 +34,9 @@ jobs:
       - name: Verify fixed upstream sources, Lean proofs and finite regressions
         shell: bash
         run: bash verify.sh
+
+      - name: Verify bounded UK AISI research reference checks (offline)
+        shell: bash
+        run: |
+          python3 -E -B check_public_evidence.py
+          python3 -E -B control_archive_audit.py
