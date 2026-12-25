@@ -6,6 +6,8 @@ This study supplies the checked downstream consequence model of [Responsibility 
 
 The four consequences evaluated together are information sufficiency, avoidance of assurance objective displacement, reuse and requalification of assurance assets, and episode-specific responsibility continuity. A method that combines strong verification, storage and scheduling but lacks a justified relation between the actual purpose and the observation boundary may encounter the limitations below. A method that independently maintains that relation is a valid competitor.
 
+[For reviewers](#for-reviewers) — decisive assumptions, proof chain, disconfirmation conditions and a 30-minute review path.
+
 ## 1. Findings and how to reproduce them
 
 | Research finding | Public evidence |
@@ -144,6 +146,63 @@ The executed numerical comparisons are against transparent architecture classes,
 All distinct runs differ on the documented mode/protocol/parameter/named-model/revision tuple. Even the 22 agreeing joint verdicts cannot establish applicability. The source-label-only transfer is a deliberately defective diagnostic; a conventional, exact scope-aware evaluator reports all 30 target claims unresolved in the absence of target-scope evidence, and agrees with every full reference once target evidence is supplied. Moreover, the five-row attack/dtt-9 run has separate main-positive and side-positive counts of 3 and 4. These marginal counts admit either zero or one jointly main-positive/side-negative row; the actual paired records establish exactly zero. Separate aggregate evidence alone leaves the existence claim HOLD; the paired record establishes FAIL. This concrete information-loss example supports the observation-interface question independently of the synthetic budget study.
 
 Run `python3 -E -B check_public_liveness_data.py --fetch` to recompute from the immutable public files; or use `--source-root` with the exact local checkout. Plain execution replays the labelled derived fixture, with an explicit source-verification=false flag. The labels do not establish harm, a deployment safety probability or control efficacy. In this subset there is no matched honest/attack comparison by model, protocol, parameter and revision. No new model or monitor execution was performed.
+
+## For reviewers
+
+**What would change our conclusion?** Start with the observation model for the conditional separation; then challenge whether any method can form the justified boundary from the actual purpose, independently verify it, and maintain it at equal safety and full lifecycle cost. A counterexample, an equally capable independent alternative, or an empirical result outside our premises is useful research evidence.
+
+### The decisive observation-model assumption
+
+The observation separation is specific to [the small Lean model](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L29-L35):
+
+- A world assigns nonnegative integer values to independent facts, within an arbitrary positive finite bound (`World`, `qualified`).
+- An authorised, nonempty goal G holds exactly when all its facts are zero (`safe`); the reference world is zero on G and one outside (`zeroWorld`).
+- An observation is the exact, **unweighted sum over a duplicate-free list of sources** (`amount`). No independent current side information is supplied. For a one-read certificate, every qualified world with that same report must satisfy G (`exactOne`).
+- The fixed comparator can know G, choose adaptively from all resident views and combine multiple reports by exact inference. It cannot form another view for free. The **separate** goal-dependent arm is supplied a qualified matching-view capability; its real formation cost is not a theorem.
+
+[`one_read_iff`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L134-L156) proves the one-read iff using concrete same-report counterexamples [`absent_target`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L51-L64) and [`outside_target`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L93-L111). [`shared_exact_query_equal_support`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L388-L395) and [`fixed_cover_cardinality`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L397-L429) derive the K-view coverage limit: for M distinct multi-source goals, K resident non-singleton views plus singleton views, K ≤ M, the other requests need at least two current reads. The resulting 2M − K floor is not a stipulated performance gap. It applies to this declared class and reference workload, not all possible encodings.
+
+| Challenge | What changes or could invalidate an inference |
+|---|---|
+| Weighted queries, richer encodings, correlated facts or independent current side information | The observation collision or coverage bound may no longer apply. Exhibit the altered report fibres and account for all raw acquisition and decoding work. |
+| Small/stable or concentrated goal family; K approaches M | The fixed-catalogue one-read gap shrinks or disappears. |
+| Cheap alternative view formation, different retention or acquisition cost, expensive goal-conditioned formation | The [break-even inequality](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L235-L244) may no longer hold. All real qualification/setup costs must be counted, not charged merely as one read. The 2,404 above-floor parameter cases do not establish comparative losses. |
+| Equal justified observation fibres and identical permissible actions, transitions and costs | [`equivalent_fibres_same_certificate`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L433-L444) and the equal-capability experiment remove an exclusive downstream advantage. Independent attainment of that capability is the separate formation question. |
+| Optional refresh is selective or justified by real mandatory work; the substantive outcome, not activity count, is optimised | The specified starvation mechanisms may not apply. No safety obligation may be removed to improve throughput. |
+| The external goal, candidate domain or a proposed evidence omission is unjustified | No downstream proof can establish the missing empirical or authority premise. Treat the assurance boundary as unqualified; independently review or reopen it. |
+
+### Challenge the complete integrated contract, not just a read count
+
+| Research claim to scrutinise | Load-bearing evidence and potential disconfirmation |
+|---|---|
+| Beacon + justified finite closure + verification | [Study C](RESEARCH.md#6-a-falsifiable-controlarena-evaluation-for-an-independent-research-team): require independent authority-backed purpose clarification, justified admissible contexts, necessary observations and warranted omissions. A wrong proxy, unjustified closure, or a necessary omitted distinction defeats that instance. This formation experiment is proposed, not already proved by `one_read_iff`. |
+| Sufficiency and qualified reuse | [T1–T4](RESEARCH.md#4-theorem-by-theorem-review-map), especially [`all_context_reuse_iff`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L106-L122): inspect exact-projection, declared-context and live exclusion-witness premises. A future context outside the family is not silently covered. |
+| Admission and responsibility after withdrawal or change | [T5–T7](RESEARCH.md#4-theorem-by-theorem-review-map), especially [`loss_then_recovery_keeps_unresolved_review`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/056e52ace71ca145bcf01ceed4d9ab6daa66c83f/UKAssuranceCase.lean#L162-L182): challenge scope/episode identity, actual event capture, external authority and the supported-disposition closure law. A new result cannot automatically discharge the old duty. |
+| Resource advantage and avoiding objective displacement | [`temporal_break_even`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L235-L244), [`surrogate_starves`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L245-L261), [`limited_refresh_strict_separation`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L450-L465), §2.2–3: challenge setup, qualification, acquisition, repair, expiry, mandatory work, scheduling and cost assumptions. |
+| An independently derived alternative | An existing or independently composed method is a genuine equivalent if it forms and verifies the same justified boundary, maintains responsibility, and meets the same mandatory safety and evidence-quality requirements. Supplying our pre-qualified inputs only establishes a downstream control. See [Study D](#5-concrete-contribution-to-uk-aisi-proposed-study-d) for the equal-access lifecycle comparison. |
+
+**Proved versus proposed.** Within the stated models, we prove conditional information insufficiency, the catalogue lower bound, capacity/starvation implications, the break-even condition, exact judgement preservation and scoped duty persistence. The separate executable checks compare the synthetic outputs with independent references and reproduce the recorded results byte-for-byte. The real-world validity of the declared domains, actual matched-view formation cost, complete integrated formation and maintenance at equal assurance quality, monitor efficacy and deployment transfer remain independent research questions. End-to-end comparative superiority has not yet been established in an independently controlled formation-and-maintenance evaluation.
+
+### A 30-minute review path
+
+| Time | Inspect |
+|---|---|
+| 5 min | [Definitions](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L29-L35), [`one_read_iff`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L134-L156) and its witnesses; challenge the observation contract first. |
+| 5 min | [`fixed_cover_cardinality`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L397-L429) and [`equivalent_fibres_same_certificate`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L433-L444); distinguish the lower bound from the equal-capability control. |
+| 5 min | [`temporal_break_even`](https://github.com/GhostDriftTheory/responsibility-os-uk-ai-assurance-mapping/blob/c93054686e164e3a95e39cbbceb901e5bc27f961/AssuranceLiveness.lean#L235-L244) and [§2.1](#21-exact-observation-a-structural-separation-before-cost-assumptions); distinguish observation count, conditional economics and empirical formation cost. |
+| 5 min | [T4 and T7](RESEARCH.md#4-theorem-by-theorem-review-map) and the [end-to-end formation challenge](RESEARCH.md#6-a-falsifiable-controlarena-evaluation-for-an-independent-research-team); test whether the assumptions cover the actual intended purpose and prior duties. |
+| 10 min | Run the offline result check below and inspect [§3](#3-executed-public-comparative-experiments), including 6/8/6 actual modeled wins/ties/losses vs the best implemented non-equivalent arm and 821/150/2,404 analytic floor comparisons. The canonical JSON locations are `/mixed/scenario_comparison_counts` and `/sensitivity/counts` in [liveness_results.json](liveness_results.json). |
+
+```sh
+# Fast offline synthetic result reproduction and byte comparison
+python3 -E -B check_liveness.py --verify
+# Full liveness/PC2 Lean and axiom audits, benchmark and pinned-source verification
+bash verify.sh --liveness-only
+```
+
+For the baseline T1–T7 proofs and witnesses as well, use [the full verification procedure](README.md#6-reproduce-and-review-in-lean). Timing above is a suggested reading allocation, not a runtime guarantee for building dependencies or fetching archives. All theorem hyperlinks here use immutable source revisions; theorem names, rather than line numbers alone, identify the claims.
+
+Please identify the reviewed commit, theorem or model assumption, a minimal counterexample or independent alternative, and which claim it would narrow or overturn. For an economic objection, include the full acquisition and lifecycle accounting and the common assurance-quality criteria. The [repository rights notice](README.md#rights-notice) remains unchanged: unmodified reproducibility is permitted; this invitation does not extend modification or redistribution permissions.
 
 ## 5. Concrete contribution to UK AISI: proposed Study D
 
